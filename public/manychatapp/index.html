@@ -106,6 +106,17 @@ mark{background:var(--mark);color:inherit;padding:1px 0}
 .card .verdict{color:var(--muted);font-style:italic;margin-top:4px}
 .resolved{color:var(--ins);font-weight:700}
 
+.caret{display:inline-block;position:relative;width:2px;height:1.05em;background:var(--me);margin-left:2px;vertical-align:-2px;animation:blink 1.1s steps(1) infinite}
+.caret i{position:absolute;left:0;bottom:100%;background:var(--me);color:#fff;font:700 9px/1.5 Arial,sans-serif;font-style:normal;padding:0 4px;border-radius:3px 3px 3px 0;letter-spacing:.02em;white-space:nowrap}
+@keyframes blink{50%{background:transparent}}
+.horsebtn{font:inherit;color:inherit;background:#fff3c4;border-radius:0;border-width:0 0 2px;border-style:solid;border-color:#f2c200;padding:0;cursor:pointer}
+button.av{border:2px solid var(--canvas);padding:0;cursor:pointer}
+.fab{position:fixed;right:18px;bottom:18px;z-index:30;background:#dbe9ff;color:#0b3d91;border-radius:16px;padding:12px 16px;font-weight:700;font-size:13px;text-decoration:none;box-shadow:0 2px 8px rgba(60,64,67,.3)}
+.track{position:fixed;left:0;right:0;bottom:0;height:0;z-index:25;pointer-events:none}
+.runner{position:absolute;bottom:10px;left:-70px;font-size:44px;line-height:1;animation:run var(--dur,2600ms) linear forwards}
+.runner span{display:inline-block;transform:scaleX(-1);animation:gallop .28s ease-in-out infinite alternate}
+@keyframes run{to{transform:translateX(calc(100vw + 140px))}}
+@keyframes gallop{from{transform:scaleX(-1) translateY(0) rotate(-4deg)}to{transform:scaleX(-1) translateY(-9px) rotate(5deg)}}
 /* dialogs */
 dialog{border:0;border-radius:14px;padding:0;width:min(520px,calc(100vw - 24px));box-shadow:0 12px 40px rgba(0,0,0,.25);color:var(--ink)}
 dialog::backdrop{background:rgba(32,33,36,.45)}
@@ -146,10 +157,11 @@ dialog::backdrop{background:rgba(32,33,36,.45)}
   .notes{background:var(--page);border-left:1px solid var(--line);border-right:1px solid var(--line);padding:2px 22px 12px 34px}
   .notes:empty{display:none}
   .card{box-shadow:none;border-left:3px solid #c4c9d1;border-radius:4px 10px 10px 4px}
-  .canvas{padding:10px 0 60px}
+  .canvas{padding:10px 0 90px}
+  .fab{right:12px;bottom:12px;padding:10px 13px}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-@media print{.chrome,.notes,.toast{display:none}.row{display:block}.content{border:0;padding:0 0 8px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.caret{animation:none}}
+@media print{.chrome,.notes,.toast,.fab,.track{display:none}.row{display:block}.content{border:0;padding:0 0 8px}}
 </style>
 </head>
 <body>
@@ -163,7 +175,7 @@ dialog::backdrop{background:rgba(32,33,36,.45)}
       <span class="saved">All changes saved. Mostly.</span>
     </div>
     <div class="people">
-      <span class="av horse hide-s" role="img" aria-label="Anonymous Horse, viewing" title="Anonymous Horse (viewing)">🐴</span>
+      <button class="av horse hide-s" data-horse data-track="horse_run" data-label="avatar" aria-label="Anonymous Horse, viewing" title="Anonymous Horse (viewing)">🐴</button>
       <span class="av me" role="img" aria-label="Basia Barbara Nadolna, owner" title="Basia Barbara Nadolna (owner)">BN</span>
       <button class="btn primary" id="openShare" data-track="share_open" data-label="header">Share</button>
     </div>
@@ -206,7 +218,7 @@ dialog::backdrop{background:rgba(32,33,36,.45)}
 
   <div class="row" data-section="who_i_am">
     <div class="content">
-      <h2>WHO <del>WE ARE</del> <ins>I AM</ins></h2>
+      <h2>WHO <del>WE ARE</del> <ins>I AM</ins><span class="caret" aria-hidden="true"><i>Basia</i></span></h2>
       <p><mark>I buy media for brands, and I’m also the creator brands pitch.</mark> I reached Sr. Strategist &amp; Innovation Lead after five roles in five years at a performance marketing agency, where I directly managed $3M+ in working paid media spend. I now run Just Basia Digital, a fractional growth practice focused on paid media and automation.</p>
     </div>
     <aside class="notes" aria-label="Comments on Who I am">
@@ -239,6 +251,7 @@ dialog::backdrop{background:rgba(32,33,36,.45)}
         <li><b>Mine:</b> Just B House. A house of rooms, one per venture, where every room leads to a form and a workflow. The ecosystem that, at the end of the day, cares about the human.</li>
       </ul>
       <p><b>Sales.</b> I’ve owned client relationships and partnered with sales. I want to know what happened to the lead after we handed it over, including what made it worth following up.</p>
+      <p><b>Product.</b> I’ve worked with web dev teams, and I obsess over the product piece and the whole UX. A product that’s easy to use is easier to distribute. And unless we help customers stay, we’re leaving opportunity on the table.</p>
     </div>
     <aside class="notes" aria-label="Comments on Where I fit">
       <div class="card">
@@ -286,8 +299,8 @@ dialog::backdrop{background:rgba(32,33,36,.45)}
       <h2>WHAT <del>YOU’LL</del> <ins>I’LL</ins> DO</h2>
       <p><b>By day 30: find the leaks.</b> Pull the data we already have. Where deals stall, where campaign setup drops off, what people keep asking Support. Talk to 20 people who buy, sell, or quit this product. Agree with Sales on what a qualified lead is. In writing.</p>
       <p><b>By day 60: patch the two biggest.</b> Run a <span class="anchor">“bring a friend to work for pizza”</span> workshop. Hand people who are new to Manychat for Brands a campaign to set up and ask them to think out loud while Sales, Product and Customer Success watch. Every time someone leans over and says, “Oh, what that means is…,” write down the exact step. Then put three demand tests in market, each with a budget and a kill date.</p>
-      <p><b>By day 90: commit.</b> A revised pitch and onboarding, tested with brands whose creators already use Manychat. A pipeline number I will sign, built on your baseline. A hiring plan: first two roles, in order, with reasons.</p>
-      <p><b>One more qualification.</b> <span class="anchor">Horse experience: none.</span> Unusually willing to learn.</p>
+      <p><b>By day 90: commit.</b> A revised pitch and onboarding, tested with brands whose creators already use Manychat. A pipeline number I will sign, built on your baseline. A hiring plan: first two roles, in order, with reasons. A retention play with Product and Customer Success, because filling a leaking bucket is just expensive.</p>
+      <p><b>One more qualification.</b> <button class="anchor horsebtn" data-horse data-track="horse_run" data-label="qualification_line">Horse experience: <span data-horse-count>none</span>.</button> Unusually willing to learn.</p>
     </div>
     <aside class="notes" aria-label="Comments on What I'll do">
       <div class="card">
@@ -401,7 +414,7 @@ dialog::backdrop{background:rgba(32,33,36,.45)}
     <p>Anyone with the link can view. Edit access requires an interview.</p>
     <div class="dlgfoot">
       <button class="btn" id="copyLink" data-track="copy_link" data-label="share_dialog">Copy link</button>
-      <button class="btn primary" data-close>Done</button>
+      <button class="btn primary" data-close data-track="dialog_close" data-label="share_dialog">Done</button>
     </div>
   </div>
 </dialog>
@@ -416,10 +429,12 @@ dialog::backdrop{background:rgba(32,33,36,.45)}
       <li><strong>2021 to 2026 · Five roles in five years</strong><small>Digital Marketing Coordinator to Sr. Strategist &amp; Innovation Lead at a performance marketing agency.</small></li>
       <li><strong>v1</strong><small>“Dear Hiring Manager.” Deleted.</small></li>
     </ul>
-    <div class="dlgfoot"><span></span><button class="btn primary" data-close>Done</button></div>
+    <div class="dlgfoot"><span></span><button class="btn primary" data-close data-track="dialog_close" data-label="version_history">Done</button></div>
   </div>
 </dialog>
 
+<a class="fab" href="https://calendly.com/basia-nadolna/30-minute-call?utm_source=manychatapp&utm_medium=application&utm_campaign=final_final_v8" target="_blank" rel="noopener" data-track="request_edit_access" data-label="floating_button">✎ Request edit access</a>
+<div class="track" id="track" aria-hidden="true"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -435,6 +450,14 @@ dialog::backdrop{background:rgba(32,33,36,.45)}
   document.addEventListener('click', function(e){
     var t = e.target.closest('[data-track]');
     if (t) track(t.getAttribute('data-track'), t.getAttribute('data-label'), sectionOf(t));
+    else {
+      // everything else people poke at: fake menus, toolbar, comments, headings, highlights
+      var n = e.target.closest('.menus span,.tools span,.card,h1,h2,mark,.anchor,.receipt,.stat,.doctitle,.av,li,p') || e.target;
+      var kind = n.closest('.card') ? 'comment_card' : n.closest('.menus') ? 'menu_item' : n.closest('.tools') ? 'toolbar_item' : (n.tagName || '').toLowerCase();
+      dl.push({event:'v8_click', v8_kind:kind, v8_text:(n.textContent || '').replace(/\s+/g,' ').trim().slice(0,48), v8_section:sectionOf(n)});
+    }
+
+    if (e.target.closest('[data-horse]')) runHorse();
 
     var acc = e.target.closest('[data-accept]');
     if (acc){ var c = acc.closest('.card'); c.classList.add('accepted'); verdict(c, 'Accepted. See you on the calendar.'); }
@@ -445,6 +468,18 @@ dialog::backdrop{background:rgba(32,33,36,.45)}
     if (e.target.closest('[data-close]')) e.target.closest('dialog').close();
     if (e.target.tagName === 'DIALOG') e.target.close();
   });
+  var rides = 0;
+  function runHorse(){
+    rides++;
+    document.querySelectorAll('[data-horse-count]').forEach(function(c){ c.textContent = rides; });
+    toast(rides === 1 ? 'Horse experience: 1. Learning.' : 'Horse experience: ' + rides + '. Unusually willing.');
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var h = document.createElement('div'); h.className = 'runner';
+    h.style.setProperty('--dur', (2200 + Math.random() * 700) + 'ms');
+    h.innerHTML = '<span>\uD83D\uDC0E</span>';
+    document.getElementById('track').appendChild(h);
+    h.addEventListener('animationend', function(ev){ if (ev.animationName === 'run') h.remove(); });
+  }
   function verdict(card, text){
     var v = card.querySelector('.verdict');
     if (!v){ v = document.createElement('p'); v.className = 'verdict'; card.appendChild(v); }
