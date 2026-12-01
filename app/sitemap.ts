@@ -8,6 +8,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     { url: `${siteUrl}/`, lastModified: lastmod },
     { url: `${siteUrl}/approach/`, lastModified: lastmod },
+    { url: `${siteUrl}/resources/`, lastModified: lastmod },
+    { url: `${siteUrl}/colors/`, lastModified: lastmod },
     { url: `${siteUrl}/privacy/`, lastModified: lastmod },
   ];
 }

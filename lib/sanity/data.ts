@@ -43,6 +43,12 @@ async function typed<T>(type: string, fallback: T[]): Promise<T[]> {
   return docs && docs.length ? docs : fallback;
 }
 
+// The Free resources page ships with the code, so make sure the menu links to
+// it even when the menu comes from Sanity and has not been edited there yet.
+const resourcesLink: LinkItem = { label: "Free resources", href: "/resources/" };
+const withResources = (nav: LinkItem[]): LinkItem[] =>
+  nav.some((item) => item.href.replace(/\/$/, "") === "/resources") ? nav : [...nav, resourcesLink];
+
 export async function getSite(): Promise<SiteContent["site"]> {
   const d = defaultContent.site;
   const doc = await sanityFetch<Doc>(`*[_id=="siteSettings"][0]`);
@@ -53,7 +59,7 @@ export async function getSite(): Promise<SiteContent["site"]> {
     logoAriaLabel: str(doc, "logoAriaLabel", d.logoAriaLabel),
     skipLinkText: str(doc, "skipLinkText", d.skipLinkText),
     menuButtonLabel: str(doc, "menuButtonLabel", d.menuButtonLabel),
-    nav: links(doc, "nav", d.nav),
+    nav: withResources(links(doc, "nav", d.nav)),
     navCta: {
       label: str(doc, "navCtaLabel", d.navCta.label),
       href: str(doc, "navCtaHref", d.navCta.href),

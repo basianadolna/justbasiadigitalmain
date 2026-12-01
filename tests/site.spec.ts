@@ -43,6 +43,34 @@ test.describe("approach page", () => {
   });
 });
 
+test.describe("free resources and color finder", () => {
+  test("menu links to resources, which links to the color finder", async ({ page }) => {
+    await page.goto("/");
+    const menuBtn = page.locator(".menu-btn");
+    if (await menuBtn.isVisible()) await menuBtn.click();
+    await expect(page.locator("#nav").getByRole("link", { name: "Free resources" })).toHaveAttribute("href", /\/resources\/?$/);
+    await page.goto("/resources/");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Tools you can use");
+    await expect(page.locator(".resource-grid .card .btn")).toHaveAttribute("href", /\/colors\/?$/);
+  });
+
+  test("color finder renders and is ready for a photo", async ({ page }) => {
+    await page.goto("/colors/");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("first ad");
+    await expect(page.locator("#file")).toBeAttached();
+    await expect(page.locator("input[name=goal]")).toHaveCount(5);
+    await expect(page.locator("#cv")).toHaveAttribute("data-ready", "1");
+  });
+
+  test("resources and color finder pass WCAG 2.2 AA", async ({ page }) => {
+    for (const path of ["/resources/", "/colors/"]) {
+      await page.goto(path);
+      const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
+      expect(results.violations, path).toEqual([]);
+    }
+  });
+});
+
 test.describe("privacy and 404", () => {
   test("privacy page renders all sections", async ({ page }) => {
     await page.goto("/privacy/");
