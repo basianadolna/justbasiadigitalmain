@@ -60,3 +60,9 @@
 .resource-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px;margin-top:48px}
 .resource-grid .card .btn{align-self:flex-start;margin-top:auto}
 .cf [hidden]{display:none!important}
+.resource-title{font-family:var(--serif);font-weight:800;font-size:clamp(24px,2.4vw,32px);line-height:1.15}
+.resource-grid .card{scroll-margin-top:24px}
+.resource-grid .card .chips{padding-bottom:8px}
+.app-ctas{display:flex;gap:16px;flex-wrap:wrap;padding-top:8px}
+.app-note{font-size:14px;color:var(--muted)}
+.app-hero .chips{display:flex;gap:8px;flex-wrap:wrap}

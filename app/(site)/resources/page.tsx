@@ -1,26 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { subpageMetadata } from "@/lib/seo";
+import { resources } from "@/lib/resources";
 import "../colors/colors.css";
 
-const title = "Free resources | Just Basia Digital";
-const description = "Free tools from Basia Barbara Nadolna. Start with the Headshot Color Finder: the colors to wear in your profile photo, worked out in your browser.";
+const title = "Resources | Just Basia Digital";
+const description = "Free tools, a desktop app in beta, live journaling events and art puzzles from Basia Barbara Nadolna and Just B.";
 
 export function generateMetadata(): Metadata {
   return subpageMetadata({ path: "/resources/", title, description });
 }
-
-const resources = [
-  {
-    title: "Headshot Color Finder",
-    body: "Add a photo, tap your skin, hair and eyes, and pick what the photo should say. You get the exact colors to wear, with hex codes. Your photo never leaves your device.",
-    tags: ["Free", "About 60 seconds", "No account"],
-    href: "/colors/",
-    cta: "Find my colors",
-    id: "headshot-color-finder",
-    bg: "var(--blush)",
-  },
-];
 
 export default function Resources() {
   return (
@@ -29,27 +18,36 @@ export default function Resources() {
         <div className="circle hide-sm" style={{ right: -70, top: 70, width: 200, height: 200, background: "var(--lime)" }}></div>
         <div className="wrap">
           <div className="section-head">
-            <span className="eyebrow eyebrow-hero">Free resources</span>
+            <span className="eyebrow eyebrow-hero">Resources</span>
             <h1 id="page-title" className="h2">
-              Tools you can use today<span className="dot">.</span>
+              Things to use, join and play with<span className="dot">.</span>
             </h1>
-            <p className="section-lede">Small, free things I build while doing the work. Use them, break them, and tell me what would make them better.</p>
+            <p className="section-lede">Everything I make outside of client work lives here. Use it, break it, and tell me what would make it better.</p>
           </div>
           <div className="resource-grid">
-            {resources.map((r) => (
-              <article className="card" style={{ background: r.bg }} key={r.id}>
-                <h2 style={{ fontFamily: "var(--serif)", fontWeight: 800, fontSize: "clamp(24px,2.4vw,32px)", lineHeight: 1.15 }}>{r.title}</h2>
-                <p>{r.body}</p>
-                <div className="chips">
-                  {r.tags.map((t) => (
-                    <span className="chip" key={t}>{t}</span>
-                  ))}
-                </div>
-                <Link className="btn btn-dark" href={r.href} data-cta={`resource-${r.id}`}>
-                  {r.cta}
-                </Link>
-              </article>
-            ))}
+            {resources.map((r) => {
+              const btn = { className: "btn btn-dark", "data-cta": `resource-${r.id}` };
+              return (
+                <article className="card" id={r.id} style={{ background: r.bg }} key={r.id}>
+                  <h2 className="resource-title">{r.name}</h2>
+                  <p>{r.body}</p>
+                  <div className="chips">
+                    {r.tags.map((t) => (
+                      <span className="chip" key={t}>{t}</span>
+                    ))}
+                  </div>
+                  {r.external || r.href.startsWith("mailto:") ? (
+                    <a href={r.href} {...(r.external ? { rel: "noopener" } : {})} {...btn}>
+                      {r.cta}
+                    </a>
+                  ) : (
+                    <Link href={r.href} {...btn}>
+                      {r.cta}
+                    </Link>
+                  )}
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>

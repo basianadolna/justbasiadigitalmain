@@ -45,7 +45,7 @@ async function typed<T>(type: string, fallback: T[]): Promise<T[]> {
 
 // The Free resources page ships with the code, so make sure the menu links to
 // it even when the menu comes from Sanity and has not been edited there yet.
-const resourcesLink: LinkItem = { label: "Free resources", href: "/resources/" };
+const resourcesLink: LinkItem = { label: "Resources", href: "/resources/" };
 const withResources = (nav: LinkItem[]): LinkItem[] =>
   nav.some((item) => item.href.replace(/\/$/, "") === "/resources") ? nav : [...nav, resourcesLink];
 

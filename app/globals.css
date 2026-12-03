@@ -36,6 +36,20 @@ p{margin:0}
 .nav a:hover{color:var(--magenta)}
 .nav a[aria-current=page]{color:var(--magenta);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
 .menu-btn{display:none}
+.nav-drop{display:flex;align-items:center}
+.nav-trigger{font:inherit;font-weight:600;color:var(--ink);background:none;border:0;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.nav-trigger:hover,.nav-trigger[aria-expanded=true]{color:var(--magenta)}
+.mega{position:absolute;left:var(--pad);right:var(--pad);top:calc(100% - 8px);z-index:20;background:#fff;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);border-radius:24px;padding:32px 36px;display:grid;grid-template-columns:6fr 3fr 3fr;gap:36px;font-weight:400}
+.mega[hidden]{display:none}
+.mega ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.mega-col+.mega-col{border-left:2px solid #EFE7DC;padding-left:36px}
+.mega-label{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+.nav a.mega-item{display:flex;align-items:center;gap:16px;padding:10px;border-radius:16px;color:var(--ink)}
+.nav a.mega-item:hover{background:var(--cream);color:var(--ink)}
+.mega-icon{flex-shrink:0;width:52px;height:52px;border-radius:14px;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center}
+.mega-item b{display:block;font-weight:700;font-size:17px;line-height:1.3}
+.mega-item em{display:block;font-style:normal;font-size:15px;color:var(--muted);line-height:1.4}
+.nav a.mega-link{display:block;padding:8px 0;font-size:17px;font-weight:600}
 
 /* Buttons, pills, stickers */
 .btn{display:inline-block;text-decoration:none;font-weight:700;font-size:17px;padding:17px 30px;border-radius:999px;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);transition:transform .15s,box-shadow .15s;text-align:center}
@@ -190,6 +204,13 @@ p{margin:0}
   .nav.open{display:flex}
   .nav a{padding:12px 14px;border-radius:12px}
   .nav .btn{margin-top:6px}
+  .nav-drop{flex-direction:column;align-items:stretch}
+  .nav-trigger{padding:12px 14px;justify-content:space-between;width:100%}
+  .mega{position:static;grid-template-columns:1fr;gap:18px;border:0;box-shadow:none;border-radius:0;padding:4px 14px 10px}
+  .mega-col+.mega-col{border-left:0;padding-left:0}
+  .mega-label{margin-bottom:6px}
+  .nav a.mega-item{padding:8px 0}
+  .mega-icon{width:44px;height:44px}
   .site-header .wrap{min-height:72px}
   .hero .wrap{grid-template-columns:1fr;min-height:0;padding-top:8px}
   .hero-art{order:-1;max-width:360px}
