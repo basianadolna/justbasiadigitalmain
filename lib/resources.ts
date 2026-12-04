@@ -14,7 +14,7 @@ export type ResourceItem = {
 };
 
 const email = "basia@justbasiadigital.com";
-export const mail = (subject: string) => `mailto:${email}?subject=${encodeURIComponent(subject)}`;
+export const mail = (subject: string, body?: string) => `mailto:${email}?subject=${encodeURIComponent(subject)}${body ? `&body=${encodeURIComponent(body)}` : ""}`;
 
 export const BOOKING_URL = "https://calendly.com/basia-nadolna/30-minute-call";
 
@@ -55,12 +55,11 @@ export const resources: ResourceItem[] = [
   {
     id: "journaling",
     name: "just b journaling",
-    blurb: "Live events in NYC, Warsaw and Charleston",
-    body: "A community journaling workshop that meets live once a month, with sessions in New York, Warsaw and Charleston.",
-    tags: ["Live events", "Monthly", "Community"],
-    href: mail("Just B Journaling: next date"),
-    menuHref: "/resources/#journaling",
-    cta: "Ask for the next date",
+    blurb: "Live writing events in NYC, Warsaw and Charleston",
+    body: "A free, recurring space to write, reflect and think out loud together. Live events in New York, Warsaw and Charleston.",
+    tags: ["Live events", "Community"],
+    href: "/journaling/",
+    cta: "See the events",
     bg: "var(--mint)",
     icon: "calendar",
   },

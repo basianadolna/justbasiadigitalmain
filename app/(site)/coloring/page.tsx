@@ -18,9 +18,10 @@ export default function Coloring() {
       name="just b coloring"
       lede="A coloring app made from my own paintings. Color them as I make them, by number or completely your own way."
       chips={["iPhone and Android", "Coming soon"]}
-      notifyHref={mail("Notify me: just b coloring")}
-      notifyLabel="Notify me"
-      notifyNote="This opens an email to me. Send it and I will tell you when the app is ready."
+      notifyHref={mail("Beta signup: just b coloring", "Please add me to the just b coloring beta list.\n\nName:\nPhone (iPhone or Android):")}
+      notifyLabel="Sign up for the beta"
+      notifyNote="This opens an email to me, already labelled for the coloring app. Add your name, send it, and you are on the beta list."
+      notifyTag="coloring"
       ctaId="notify-coloring"
       accent="var(--yellow)"
       points={[

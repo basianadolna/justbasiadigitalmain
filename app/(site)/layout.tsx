@@ -2,6 +2,7 @@ import "@/app/globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Gtm from "@/components/Gtm";
+import ClickTracker from "@/components/ClickTracker";
 import PreviewBanner from "@/components/PreviewBanner";
 import DeferredFonts from "@/components/DeferredFonts";
 import { draftMode } from "next/headers";
@@ -32,6 +33,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <Header site={site} />
         {children}
         <Footer site={site} />
+        <ClickTracker />
         <DeferredFonts />
         {isPreview ? (
           <>

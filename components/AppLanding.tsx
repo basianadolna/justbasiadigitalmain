@@ -9,6 +9,7 @@ export type AppLandingProps = {
   notifyLabel: string;
   notifyNote: string;
   ctaId: string;
+  notifyTag: string; // which app this signup is for, sent with the click event
   accent: string;
   points: { title: string; body: string; bg: string; shadow: string }[];
 };
@@ -33,7 +34,7 @@ export default function AppLanding(p: AppLandingProps) {
               ))}
             </div>
             <div className="app-ctas">
-              <a className="btn btn-dark" href={p.notifyHref} data-cta={p.ctaId}>
+              <a className="btn btn-dark" href={p.notifyHref} data-cta={p.ctaId} data-notify={p.notifyTag}>
                 {p.notifyLabel}
               </a>
               <Link className="btn btn-light" href="/resources/" data-cta={`${p.ctaId}-all`}>

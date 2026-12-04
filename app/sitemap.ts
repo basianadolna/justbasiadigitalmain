@@ -12,6 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${siteUrl}/colors/`, lastModified: lastmod },
     { url: `${siteUrl}/looking-away/`, lastModified: lastmod },
     { url: `${siteUrl}/coloring/`, lastModified: lastmod },
+    { url: `${siteUrl}/journaling/`, lastModified: lastmod },
     { url: `${siteUrl}/privacy/`, lastModified: lastmod },
   ];
 }

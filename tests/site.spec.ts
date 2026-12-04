@@ -82,8 +82,27 @@ test.describe("free resources and color finder", () => {
     }
   });
 
+  test("journaling page links to the Luma events", async ({ page }) => {
+    await page.goto("/journaling/");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("just b journaling");
+    await expect(page.locator(".app-hero .btn-dark")).toHaveAttribute("href", "https://luma.com/user/justbjournaling");
+  });
+
+  test("every click on a link or button pushes a named cta_click event", async ({ page }) => {
+    await page.goto("/looking-away/");
+    await page.evaluate(() => {
+      document.addEventListener("click", (e) => e.preventDefault());
+    });
+    await page.locator(".app-hero .btn-dark").click();
+    await page.locator("header .logo").click();
+    const events = await page.evaluate(() => (window.dataLayer || []).filter((e) => e.event === "cta_click"));
+    expect(events[0]).toMatchObject({ cta_id: "notify-looking-away", cta_notify: "looking-away", cta_kind: "email", cta_url: "mailto", page_path: "/looking-away/" });
+    expect(events[1]).toMatchObject({ cta_area: "header", cta_kind: "internal" });
+    expect(String(events[1].cta_id)).toMatch(/^header-/);
+  });
+
   test("resources and color finder pass WCAG 2.2 AA", async ({ page }) => {
-    for (const path of ["/resources/", "/colors/", "/looking-away/", "/coloring/"]) {
+    for (const path of ["/resources/", "/colors/", "/looking-away/", "/coloring/", "/journaling/"]) {
       await page.goto(path);
       const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
       expect(results.violations, path).toEqual([]);

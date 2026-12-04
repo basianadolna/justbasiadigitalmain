@@ -18,9 +18,10 @@ export default function LookingAway() {
       name="just b looking away"
       lede="A butterfly visits your screen every 20 minutes to remind you to look far away and rest your eyes. Then it leaves you alone."
       chips={["Desktop", "Open beta", "Runs in the background"]}
-      notifyHref={mail("Notify me: just b looking away")}
+      notifyHref={mail("Notify me: just b looking away (butterfly app beta)", "Please add me to the just b looking away beta list.\n\nName:\nComputer (Mac or Windows):")}
       notifyLabel="Notify me"
-      notifyNote="This opens an email to me. Send it and I will add you to the beta list."
+      notifyNote="This opens an email to me, already labelled for the butterfly app. Add your name, send it, and you are on the beta list."
+      notifyTag="looking-away"
       ctaId="notify-looking-away"
       accent="var(--sky)"
       points={[
