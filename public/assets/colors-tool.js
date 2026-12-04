@@ -3,7 +3,9 @@
 function track(name, params){
   try{ (window.dataLayer = window.dataLayer || []).push(Object.assign({event: name}, params || {})); }catch(_){ /* analytics is optional */ }
 }
-function init(){
+function init(locale){
+  var DICT=(locale==="pl"&&window.__jbdColorsPl)||null;
+  function t(x){return (DICT&&DICT[x])||x;}
   if(!document.getElementById("cv") || document.getElementById("cv").dataset.ready){return;}
   document.getElementById("cv").dataset.ready="1";
   /* ---------- Color data ---------- */
@@ -109,7 +111,7 @@ function init(){
       updatePrompt();renderSamples();$("warn").textContent="";
       track("color_tool_photo_added");
     };
-    im.onerror=function(){$("warn").textContent="That file did not open as an image. Try a JPG or PNG.";};
+    im.onerror=function(){$("warn").textContent=t("That file did not open as an image. Try a JPG or PNG.");};
     im.src=url;
   }
   function draw(){
@@ -140,13 +142,13 @@ function init(){
   }
   function updatePrompt(){
     var p=$("prompt");
-    if(taps.length<3){p.className="prompt";p.textContent=(taps.length+1)+" of 3 · "+STEPS[taps.length].prompt;}
-    else{p.className="prompt done";p.textContent="Done. Your colors are ready. Tap Redo if a spot was off.";}
+    if(taps.length<3){p.className="prompt";p.textContent=(taps.length+1)+" "+t("of 3")+" · "+t(STEPS[taps.length].prompt);}
+    else{p.className="prompt done";p.textContent=t("Done. Your colors are ready. Tap Redo if a spot was off.");}
   }
   function renderSamples(){
     $("samples").innerHTML=STEPS.map(function(s,i){
       var c=samples[i]?hex(samples[i]):"#EEEEEE";
-      return '<span class="sample"><i style="background:'+c+'"></i>'+s.label+'</span>';
+      return '<span class="sample"><i style="background:'+c+'"></i>'+t(s.label)+'</span>';
     }).join("");
   }
   cv.addEventListener("click",function(ev){
@@ -176,33 +178,33 @@ function init(){
     var warn="";
     if(last.skinL>93){warn="Your skin tap looks very bright, which usually means glare. If the result feels off, redo the taps on a softer-lit spot.";}
     else if(last.skinL<14){warn="Your skin tap looks very dark, which usually means shadow. If the result feels off, redo the taps on a better-lit spot.";}
-    $("warn").textContent=warn;
+    $("warn").textContent=t(warn);
     render();
     // Only the goal is sent to analytics. The palette result describes appearance, so it stays on the device.
     track("color_tool_result",{goal:goal()});
     if(window.matchMedia&&window.matchMedia("(max-width:1100px)").matches){$("resultPanel").scrollIntoView({behavior:"smooth",block:"start"});}
   }
   function swatch(c,pressed){
-    return '<button type="button" class="sw" data-hex="'+c[1]+'" aria-pressed="'+(pressed?"true":"false")+'" aria-label="Try '+c[0]+' '+c[1]+'"><i style="background:'+c[1]+'"></i><b>'+c[0]+'</b><code>'+c[1]+'</code></button>';
+    return '<button type="button" class="sw" data-hex="'+c[1]+'" aria-pressed="'+(pressed?"true":"false")+'" aria-label="'+t("Try")+' '+t(c[0])+' '+c[1]+'"><i style="background:'+c[1]+'"></i><b>'+t(c[0])+'</b><code>'+c[1]+'</code></button>';
   }
   function render(){
     var a=last,se=a.best,g=GOALS[goal()];
     var picks=g.slots.map(function(i){return se.colors[i];});
     if(!selected){selected=picks[0][1];}
-    $("seasonName").innerHTML=se.name+'<span class="dot">.</span>';
-    $("seasonBlurb").textContent=se.blurb;
+    $("seasonName").innerHTML=t(se.name)+'<span class="dot">.</span>';
+    $("seasonBlurb").textContent=t(se.blurb);
     var under=a.w>0.25?"Warm undertone":a.w<-0.25?"Cool undertone":(a.w>=0?"Neutral, leaning warm":"Neutral, leaning cool");
     var depth=a.d>0.66?"Light coloring":a.d<0.33?"Deep coloring":"Medium depth";
     var con=a.contrast>0.6?"High contrast":a.contrast<0.3?"Low contrast":"Medium contrast";
-    $("traits").innerHTML=[under,depth,con].map(function(t){return '<span class="chip">'+t+'</span>';}).join("");
-    $("runnerUp").textContent=a.margin<0.12?"Close second: "+a.second.name+". You sit between the two, so borrow from both.":"Next closest: "+a.second.name+".";
-    $("wearTitle").textContent="Wear this to say: "+g.label;
+    $("traits").innerHTML=[under,depth,con].map(function(x){return '<span class="chip">'+t(x)+'</span>';}).join("");
+    $("runnerUp").textContent=a.margin<0.12?t("Close second:")+" "+t(a.second.name)+". "+t("You sit between the two, so borrow from both."):t("Next closest:")+" "+t(a.second.name)+".";
+    $("wearTitle").textContent=t("Wear this to say:")+" "+t(g.label);
     $("wear").innerHTML=picks.map(function(c){return swatch(c,c[1]===selected);}).join("");
-    $("wearWhy").textContent=g.why;
-    $("fContrast").textContent=a.contrast>0.6?"You carry strong contrast. Pair light with dark, like a deep jacket over a light top.":a.contrast<0.3?"Your coloring is blended. Keep top and layer close in depth. Hard black and white will take over.":"Medium contrast suits you. One mid tone plus one lighter or darker layer.";
-    $("fBg").textContent="Try "+se.bg[0]+" ("+se.bg[1]+"). Quiet and a step away from your shirt color, so you are the subject.";
-    $("fMetal").textContent=se.metal;
-    $("avoid").innerHTML=se.avoid.map(function(c){return '<span class="sample"><i style="background:'+c[1]+'"></i>'+c[0]+'</span>';}).join("");
+    $("wearWhy").textContent=t(g.why);
+    $("fContrast").textContent=t(a.contrast>0.6?"You carry strong contrast. Pair light with dark, like a deep jacket over a light top.":a.contrast<0.3?"Your coloring is blended. Keep top and layer close in depth. Hard black and white will take over.":"Medium contrast suits you. One mid tone plus one lighter or darker layer.");
+    $("fBg").textContent=t("Try")+" "+t(se.bg[0])+" ("+se.bg[1]+"). "+t("Quiet and a step away from your shirt color, so you are the subject.");
+    $("fMetal").textContent=t(se.metal);
+    $("avoid").innerHTML=se.avoid.map(function(c){return '<span class="sample"><i style="background:'+c[1]+'"></i>'+t(c[0])+'</span>';}).join("");
     $("palette").innerHTML=se.colors.map(function(c){return swatch(c,c[1]===selected);}).join("");
     $("empty").hidden=true;$("result").hidden=false;
     drawDrape();

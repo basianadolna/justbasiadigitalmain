@@ -2,8 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import type { SiteContent } from "@/lib/content";
-import { resources, resourceMenu, type ResourceItem } from "@/lib/resources";
+import { getResources, getResourceMenu, type ResourceItem } from "@/lib/resources";
+import { type Locale, localePath, switchLocalePath } from "@/lib/i18n";
+import { pagesCopy } from "@/lib/i18n/pages";
 
 const icons: Record<ResourceItem["icon"], React.ReactNode> = {
   palette: <path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.9 1.4-2-.5-1.4.3-2.5 1.8-2.5H17a4 4 0 0 0 4-4c0-5-4-9.5-9-9.5zM7.5 11.5h.01M10 7.5h.01M14.5 7.5h.01" />,
@@ -28,7 +31,11 @@ function ResourceLink({ href, external, children, ...rest }: { href: string; ext
   );
 }
 
-export default function Header({ site }: { site: SiteContent["site"] }) {
+export default function Header({ site, locale = "en" }: { site: SiteContent["site"]; locale?: Locale }) {
+  const pathname = usePathname() || "/";
+  const copy = pagesCopy(locale).header;
+  const resources = getResources(locale);
+  const resourceMenu = getResourceMenu(locale);
   const [open, setOpen] = useState(false);
   const [menu, setMenu] = useState(false);
   const dropRef = useRef<HTMLDivElement>(null);
@@ -52,14 +59,14 @@ export default function Header({ site }: { site: SiteContent["site"] }) {
   return (
     <header className="site-header">
       <div className="wrap">
-        <Link className="logo" href="/" aria-label={site.logoAriaLabel}>
+        <Link className="logo" href={localePath(locale, "/")} aria-label={site.logoAriaLabel}>
           {site.logoText}
           <span className="dot">.</span>
         </Link>
         <button
           className="menu-btn"
           type="button"
-          aria-label={open ? "Close menu" : site.menuButtonLabel}
+          aria-label={open ? copy.closeMenu : site.menuButtonLabel}
           aria-expanded={open}
           aria-controls="nav"
           onClick={() => setOpen((v) => !v)}
@@ -71,7 +78,7 @@ export default function Header({ site }: { site: SiteContent["site"] }) {
         <nav
           id="nav"
           className={open ? "nav open" : "nav"}
-          aria-label="Primary"
+          aria-label={copy.primaryNav}
           onClick={(e) => {
             if ((e.target as HTMLElement).closest("a")) {
               setOpen(false);
@@ -80,7 +87,7 @@ export default function Header({ site }: { site: SiteContent["site"] }) {
           }}
         >
           {site.nav.map((item) =>
-            item.href.replace(/\/$/, "") === "/resources" ? (
+            /\/resources\/?$/.test(item.href) ? (
               <div className="nav-drop" ref={dropRef} key={item.label}>
                 <button className="nav-trigger" type="button" aria-expanded={menu} aria-controls="resources-menu" onClick={() => setMenu((v) => !v)}>
                   {item.label}
@@ -90,11 +97,11 @@ export default function Header({ site }: { site: SiteContent["site"] }) {
                 </button>
                 <div id="resources-menu" className="mega" hidden={!menu}>
                   <div className="mega-col mega-main">
-                    <p className="mega-label">Discover</p>
+                    <p className="mega-label">{resourceMenu.labels.discover}</p>
                     <ul>
                       {resources.map((r) => (
                         <li key={r.id}>
-                          <ResourceLink className="mega-item" href={r.menuHref || r.href} external={r.external} data-cta={`menu-${r.id}`}>
+                          <ResourceLink className="mega-item" href={r.href} external={r.external} data-cta={`menu-${r.id}`}>
                             <span className="mega-icon" style={{ background: r.bg }}>
                               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2D2D2D" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                                 {icons[r.icon]}
@@ -110,7 +117,7 @@ export default function Header({ site }: { site: SiteContent["site"] }) {
                     </ul>
                   </div>
                   <div className="mega-col">
-                    <p className="mega-label">Connect</p>
+                    <p className="mega-label">{resourceMenu.labels.connect}</p>
                     <ul>
                       {resourceMenu.connect.map((l) => (
                         <li key={l.label}>
@@ -122,7 +129,7 @@ export default function Header({ site }: { site: SiteContent["site"] }) {
                     </ul>
                   </div>
                   <div className="mega-col">
-                    <p className="mega-label">Get started</p>
+                    <p className="mega-label">{resourceMenu.labels.getStarted}</p>
                     <ul>
                       {resourceMenu.getStarted.map((l) => (
                         <li key={l.label}>
@@ -141,6 +148,15 @@ export default function Header({ site }: { site: SiteContent["site"] }) {
               </Link>
             ),
           )}
+          {/* Plain links, not next/link: each language has its own page frame, so switching is a full page load. */}
+          <div className="lang-switch" role="group" aria-label={copy.language}>
+            <a href={switchLocalePath(pathname, "en")} hrefLang="en" lang="en" aria-current={locale === "en" ? "true" : undefined} data-cta="lang-en">
+              EN
+            </a>
+            <a href={switchLocalePath(pathname, "pl")} hrefLang="pl" lang="pl" aria-current={locale === "pl" ? "true" : undefined} data-cta="lang-pl">
+              PL
+            </a>
+          </div>
           <Link className="btn btn-sm btn-magenta" href={site.navCta.href}>
             {site.navCta.label}
           </Link>
