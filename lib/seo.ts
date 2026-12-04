@@ -1,5 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { getSite } from "./sanity/data";
+import { type Locale, localePath, switchLocalePath } from "./i18n";
+
+/** hreflang links for a page that exists in both languages. `path` is the English path. */
+const languages = (path: string) => ({ en: path, pl: switchLocalePath(path, "pl"), "x-default": path });
 
 export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.justbasiadigital.com";
 
@@ -11,22 +15,24 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export async function rootMetadata(): Promise<Metadata> {
-  const site = await getSite();
+export async function rootMetadata(locale: Locale = "en"): Promise<Metadata> {
+  const site = await getSite(locale);
+  const home = localePath(locale, "/");
   return {
     metadataBase: new URL(siteUrl),
     title: site.seo.title,
     description: site.seo.description,
     applicationName: site.siteName,
     authors: [{ name: "Basia Barbara Nadolna" }],
-    alternates: { canonical: "/" },
+    alternates: { canonical: home, languages: languages("/") },
     robots: allowIndexing
       ? { index: true, follow: true, "max-image-preview": "large" }
       : { index: false, follow: false },
     openGraph: {
       type: "profile",
       siteName: site.siteName,
-      url: "/",
+      url: home,
+      locale: locale === "pl" ? "pl_PL" : "en_US",
       title: site.seo.ogTitle,
       description: site.seo.ogDescription,
       images: [{ url: "/og.png", width: 1200, height: 630, alt: site.seo.ogImageAlt }],
@@ -53,17 +59,21 @@ export function subpageMetadata(opts: {
   ogTitle?: string;
   ogDescription?: string;
   ogImageAlt?: string;
+  locale?: Locale;
 }): Metadata {
+  const locale = opts.locale ?? "en";
+  const url = localePath(locale, opts.path);
   return {
     title: opts.title,
     description: opts.description,
-    alternates: { canonical: opts.path },
+    alternates: { canonical: url, languages: languages(opts.path) },
     robots: allowIndexing
       ? { index: true, follow: true, "max-image-preview": "large" }
       : { index: false, follow: false },
     openGraph: {
       siteName: "Just Basia Digital",
-      url: opts.path,
+      url,
+      locale: locale === "pl" ? "pl_PL" : "en_US",
       title: opts.ogTitle ?? opts.title,
       description: opts.ogDescription ?? opts.description,
       images: [{ url: "/og.png", width: 1200, height: 630, alt: opts.ogImageAlt ?? "" }],

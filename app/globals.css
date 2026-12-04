@@ -1,5 +1,8 @@
 @font-face{font-family:"DM Sans";font-style:normal;font-weight:400 800;font-display:swap;src:url(/assets/fonts/dm-sans-400-800-latin.woff2) format("woff2")}
 @font-face{font-family:"Playfair Display";font-style:normal;font-weight:800 900;font-display:swap;src:url(/assets/fonts/playfair-800-900-latin.woff2) format("woff2")}
+/* Latin Extended faces (Polish letters). The unicode-range means they download only on pages that use those letters. */
+@font-face{font-family:"DM Sans";font-style:normal;font-weight:400 800;font-display:swap;src:url(/assets/fonts/dm-sans-var-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Playfair Display";font-style:normal;font-weight:800 900;font-display:swap;src:url(/assets/fonts/playfair-var-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 /* Just Basia Digital · brand system v2: cream, squiggles, sticker cards */
 
 :root{
@@ -36,6 +39,9 @@ p{margin:0}
 .nav a:hover{color:var(--magenta)}
 .nav a[aria-current=page]{color:var(--magenta);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
 .menu-btn{display:none}
+.lang-switch{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700}
+.lang-switch a{padding:4px 8px;border-radius:999px;border:1.5px solid transparent}
+.nav .lang-switch a[aria-current=true]{border-color:var(--ink);background:var(--yellow);color:var(--ink);text-decoration:none}
 .nav-drop{display:flex;align-items:center}
 .nav-trigger{font:inherit;font-weight:600;color:var(--ink);background:none;border:0;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 .nav-trigger:hover,.nav-trigger[aria-expanded=true]{color:var(--magenta)}

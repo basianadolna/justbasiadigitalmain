@@ -11,6 +11,8 @@ import {
   type TruthItem,
   type PlatformItem,
 } from "../content";
+import type { Locale } from "../i18n";
+import { plSite, plHome, plApproach, plPrivacy } from "../content.pl";
 
 async function sanityFetch<T>(query: string): Promise<T | null> {
   // Draft Mode (Sanity Presentation / preview): read drafts server-side with
@@ -45,11 +47,15 @@ async function typed<T>(type: string, fallback: T[]): Promise<T[]> {
 
 // The Free resources page ships with the code, so make sure the menu links to
 // it even when the menu comes from Sanity and has not been edited there yet.
-const resourcesLink: LinkItem = { label: "Resources", href: "/resources/" };
-const withResources = (nav: LinkItem[]): LinkItem[] =>
-  nav.some((item) => item.href.replace(/\/$/, "") === "/resources") ? nav : [...nav, resourcesLink];
+const withResources = (nav: LinkItem[], locale: Locale = "en"): LinkItem[] =>
+  nav.some((item) => /\/resources\/?$/.test(item.href))
+    ? nav
+    : [...nav, locale === "pl" ? { label: "Zasoby", href: "/pl/resources/" } : { label: "Resources", href: "/resources/" }];
 
-export async function getSite(): Promise<SiteContent["site"]> {
+export async function getSite(locale: Locale = "en"): Promise<SiteContent["site"]> {
+  // Polish text is bundled with the code. Settings that are not text (tag
+  // manager, contact details, social links) still come from the live site.
+  if (locale === "pl") return { ...(await getSite("en")), ...plSite, nav: withResources(plSite.nav, "pl") };
   const d = defaultContent.site;
   const doc = await sanityFetch<Doc>(`*[_id=="siteSettings"][0]`);
   const llmsServices = doc?.llmsServices as string[] | undefined;
@@ -98,7 +104,8 @@ export async function getSite(): Promise<SiteContent["site"]> {
   };
 }
 
-export async function getHome(): Promise<SiteContent["home"]> {
+export async function getHome(locale: Locale = "en"): Promise<SiteContent["home"]> {
+  if (locale === "pl") return plHome;
   const d = defaultContent.home;
   const doc = await sanityFetch<Doc>(`*[_id=="homePage"][0]`);
   const [proof, dots, services, platforms, faqs] = await Promise.all([
@@ -164,7 +171,8 @@ export async function getHome(): Promise<SiteContent["home"]> {
   };
 }
 
-export async function getApproach(): Promise<SiteContent["approach"]> {
+export async function getApproach(locale: Locale = "en"): Promise<SiteContent["approach"]> {
+  if (locale === "pl") return plApproach;
   const d = defaultContent.approach;
   const doc = await sanityFetch<Doc>(`*[_id=="approachPage"][0]`);
   const [steps, truths] = await Promise.all([
@@ -203,7 +211,8 @@ export async function getApproach(): Promise<SiteContent["approach"]> {
   };
 }
 
-export async function getPrivacy(): Promise<SiteContent["privacy"]> {
+export async function getPrivacy(locale: Locale = "en"): Promise<SiteContent["privacy"]> {
+  if (locale === "pl") return plPrivacy;
   const d = defaultContent.privacy;
   const doc = await sanityFetch<Doc>(`*[_id=="privacyPage"][0]`);
   const blocks = doc?.blocks as SiteContent["privacy"]["blocks"] | undefined;

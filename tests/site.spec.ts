@@ -150,3 +150,51 @@ test.describe("machine-readable endpoints", () => {
     expect(jsonLd).toContain('"FAQPage"');
   });
 });
+
+test.describe("Polish version", () => {
+  const pages = ["/pl/", "/pl/approach/", "/pl/resources/", "/pl/colors/", "/pl/looking-away/", "/pl/coloring/", "/pl/journaling/", "/pl/privacy/"];
+
+  for (const path of pages) {
+    test(`${path} is marked as Polish, links back to English and passes WCAG 2.2 AA`, async ({ page }) => {
+      const res = await page.goto(path);
+      expect(res?.status()).toBe(200);
+      await expect(page.locator("html")).toHaveAttribute("lang", "pl");
+      const en = path.replace(/^\/pl/, "");
+      await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveAttribute("href", new RegExp(`${en.replace(/\//g, "\\/")}?$`));
+      await expect(page.locator('link[rel="alternate"][hreflang="pl"]')).toHaveAttribute("href", new RegExp(`${path.replace(/\//g, "\\/")}?$`));
+      await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+      const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
+      expect(results.violations).toEqual([]);
+    });
+  }
+
+  test("language switch moves between the same page in both languages", async ({ page }) => {
+    await page.goto("/colors/");
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+    const menuBtn = page.locator(".menu-btn");
+    if (await menuBtn.isVisible()) await menuBtn.click();
+    await page.locator('[data-cta="lang-pl"]').click();
+    await expect(page).toHaveURL(/\/pl\/colors\/?$/);
+    await expect(page.locator("html")).toHaveAttribute("lang", "pl");
+    if (await menuBtn.isVisible()) await menuBtn.click();
+    await page.locator('[data-cta="lang-en"]').click();
+    await expect(page).toHaveURL(/\/colors\/?$/);
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  });
+
+  test("Polish menu keeps visitors inside the Polish pages", async ({ page }) => {
+    await page.goto("/pl/");
+    const menuBtn = page.locator(".menu-btn");
+    if (await menuBtn.isVisible()) await menuBtn.click();
+    await page.locator("#nav .nav-trigger").click();
+    await expect(page.locator("#resources-menu .mega-item").first()).toHaveAttribute("href", /^\/pl\//);
+  });
+
+  test("color finder runs in Polish", async ({ page }) => {
+    await page.goto("/pl/colors/");
+    await expect(page.locator(".cf .steptitle").first()).toContainText("Dodaj zdjęcie");
+    await page.waitForFunction(() => document.getElementById("cv")?.dataset.ready === "1");
+    const missing = await page.evaluate(() => typeof window.__jbdColorsPl === "object" && Object.keys(window.__jbdColorsPl ?? {}).length > 100);
+    expect(missing).toBe(true);
+  });
+});

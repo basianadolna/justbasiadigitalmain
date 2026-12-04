@@ -2,17 +2,16 @@ import type { MetadataRoute } from "next";
 import { siteUrl } from "@/lib/seo";
 import { getApproach } from "@/lib/sanity/data";
 
+const paths = ["/", "/approach/", "/resources/", "/colors/", "/looking-away/", "/coloring/", "/journaling/", "/privacy/"];
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const approach = await getApproach();
-  const lastmod = approach.hero.updatedDate;
-  return [
-    { url: `${siteUrl}/`, lastModified: lastmod },
-    { url: `${siteUrl}/approach/`, lastModified: lastmod },
-    { url: `${siteUrl}/resources/`, lastModified: lastmod },
-    { url: `${siteUrl}/colors/`, lastModified: lastmod },
-    { url: `${siteUrl}/looking-away/`, lastModified: lastmod },
-    { url: `${siteUrl}/coloring/`, lastModified: lastmod },
-    { url: `${siteUrl}/journaling/`, lastModified: lastmod },
-    { url: `${siteUrl}/privacy/`, lastModified: lastmod },
-  ];
+  const lastModified = approach.hero.updatedDate;
+  return (["", "/pl"] as const).flatMap((prefix) =>
+    paths.map((p) => ({
+      url: `${siteUrl}${prefix}${p}`,
+      lastModified,
+      alternates: { languages: { en: `${siteUrl}${p}`, pl: `${siteUrl}/pl${p}` } },
+    })),
+  );
 }

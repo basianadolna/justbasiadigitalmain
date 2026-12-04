@@ -1,12 +1,13 @@
 import Link from "next/link";
 import type { SiteContent } from "@/lib/content";
+import { type Locale, localePath } from "@/lib/i18n";
 
-export default function Footer({ site }: { site: SiteContent["site"] }) {
+export default function Footer({ site, locale = "en" }: { site: SiteContent["site"]; locale?: Locale }) {
   return (
     <footer className="site-footer">
       <div className="wrap">
         <div className="foot-brand">
-          <Link className="logo" href="/">
+          <Link className="logo" href={localePath(locale, "/")}>
             {site.logoText}
             <span className="dot">.</span>
           </Link>
