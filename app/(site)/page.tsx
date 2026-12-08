@@ -49,7 +49,8 @@ export default async function Home() {
         founder: { "@id": `${siteUrl}/#basia` },
         email: site.contactEmail,
         areaServed: "US",
-        address: { "@type": "PostalAddress", addressLocality: "Brooklyn", addressRegion: "NY", addressCountry: "US" },
+        parentOrganization: { "@type": "Corporation", name: "Just B Inc.", legalName: "Just B Inc." },
+        address: { "@type": "PostalAddress", streetAddress: "964 Myrtle Avenue, Apt. 2", addressLocality: "Brooklyn", addressRegion: "NY", postalCode: "11206", addressCountry: "US" },
         knowsAbout: ["Paid media", "Growth marketing", "Marketing automation"],
       },
       {

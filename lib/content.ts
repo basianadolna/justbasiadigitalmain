@@ -16,7 +16,7 @@ export interface SiteContent {
     nav: LinkItem[]; navCta: LinkItem;
     contactEmail: string; linkedinUrl: string; instagramUrl: string;
     footerBrandLine: string; footerPainterPrefix: string; footerPainterHandle: string;
-    footerNav: LinkItem[]; copyright: string;
+    footerNav: LinkItem[]; copyright: string; businessAddress: string;
     gtmContainerId: string; gtmEnabled: boolean;
     llmsSummary: string; llmsKnownAs: string; llmsHomeDesc: string; llmsApproachDesc: string; llmsServices: string[];
     seo: { title: string; description: string; ogTitle: string; ogDescription: string; ogImageAlt: string };
@@ -101,6 +101,7 @@ export const defaultContent: SiteContent = {
       }
     ],
     "copyright": "© 2026 Just B Inc.",
+    "businessAddress": "Just B Inc. · 964 Myrtle Avenue, Apt. 2, Brooklyn, NY 11206",
     "gtmContainerId": "",
     "gtmEnabled": false,
     "llmsSummary": "Just Basia Digital is the growth marketing practice of Basia Barbara Nadolna, a Brooklyn, NYC growth marketer specializing in paid media and automation. She has managed more than $3M in working paid media spend across eight ad platforms (Meta, TikTok, YouTube, Pinterest, Google, Microsoft, StackAdapt, ChatGPT Ads) and created the Connect the Dots framework.",

@@ -37,6 +37,7 @@ const siteSettings = defineType({
     str("footerPainterHandle", "Footer painter handle"),
     link("footerNav", "Footer navigation"),
     str("copyright", "Copyright line"),
+    str("businessAddress", "Business address (footer)"),
     defineField({
       name: "gtmEnabled",
       title: "Enable Google Tag Manager",

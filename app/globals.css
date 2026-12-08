@@ -146,6 +146,7 @@ p{margin:0}
 .foot-brand{display:flex;flex-direction:column;gap:10px}
 .foot-nav{display:flex;gap:28px;flex-wrap:wrap;align-items:center}
 .foot-nav a.cream{color:var(--cream)}
+.foot-address{font-style:normal;margin-top:6px}
 
 /* Approach page */
 .approach-hero{padding:72px 0 110px;position:relative;overflow:hidden}

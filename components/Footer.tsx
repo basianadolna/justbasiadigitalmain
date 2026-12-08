@@ -20,6 +20,7 @@ export default function Footer({ site }: { site: SiteContent["site"] }) {
               {site.footerPainterHandle}
             </a>
           </div>
+          {site.businessAddress ? <address className="foot-address">{site.businessAddress}</address> : null}
         </div>
         <nav className="foot-nav" aria-label="Footer">
           {site.footerNav.map((item) =>
