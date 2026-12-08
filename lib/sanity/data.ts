@@ -66,6 +66,7 @@ export async function getSite(): Promise<SiteContent["site"]> {
     footerPainterHandle: str(doc, "footerPainterHandle", d.footerPainterHandle),
     footerNav: links(doc, "footerNav", d.footerNav),
     copyright: str(doc, "copyright", d.copyright),
+    businessAddress: str(doc, "businessAddress", d.businessAddress),
     gtmContainerId: str(doc, "gtmContainerId", d.gtmContainerId),
     gtmEnabled: typeof doc?.gtmEnabled === "boolean" ? doc.gtmEnabled : d.gtmEnabled,
     llmsSummary: str(doc, "llmsSummary", d.llmsSummary),
